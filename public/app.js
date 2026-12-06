@@ -6,15 +6,23 @@ const docCard = (d) => html`<div class="card doc">${d.avatar ? html`<img src="${
   <div><strong>${d.name}</strong><div class="muted small">${d.specialty} · ${d.department || ''}</div><div class="small">${d.experience} yrs · ${money(d.fee)} · ${d.days.replaceAll(',', ' ')}</div>
   <a class="btn sm primary mt" style="margin-top:8px" href="#/book/${d.id}">Book appointment</a></div></div>`;
 
-async function home() {
+async function home(_, q) {
   const [deps, docs] = await Promise.all([api('/departments'), api('/doctors')]);
-  return html`<section class="hero"><div class="copy"><span class="badge ok">Open Mon–Sat · 9am–5pm</span>
-    <h1>Care that starts with a simple booking.</h1><p class="muted">See a specialist, track your visits and pay bills online with card or mobile money.</p>
-    <div class="row"><a class="btn primary" href="#/doctors">Find a doctor</a>${UI.user ? '' : html`<a class="btn" href="#/register">Register as a patient</a>`}</div></div>
-    <img src="/img/hero.jpg?w=1200" alt="Doctor consulting a patient"></section>
-  <div class="section-title"><h2>Departments</h2></div>
-  <div class="grid">${deps.map((d) => html`<a class="tile" href="#/doctors?department=${d.id}"><div class="media" style="aspect-ratio:16/9"><img loading="lazy" src="${d.image || '/img/hero.jpg'}" alt=""></div><div class="body"><strong>${d.name}</strong><span class="muted small">${d.description}</span><span class="small">${d.doctors} doctors</span></div></a>`)}</div>
-  <div class="section-title"><h2>Our doctors</h2><a href="#/doctors">All doctors →</a></div><div class="grid" style="--min:320px">${docs.slice(0, 4).map(docCard)}</div>`;
+  const u = UI.user; const dep = q.dep || '';
+  const shown = dep ? docs.filter((d) => String(d.department_id ?? '') === dep || d.department === (deps.find((x) => String(x.id) === dep) || {}).name) : docs;
+  return html`<section class="panel welcome"><div><span class="badge ok">Open Mon–Sat · 9am–5pm</span>
+    <h1>${u ? html`Welcome back, ${u.name.split(' ')[0]}` : 'Care that starts with a simple booking.'}</h1>
+    <p class="muted">See a specialist, track your visits and pay bills online with card or mobile money.</p>
+    <div class="row"><a class="btn primary" href="#/doctors">Find a doctor</a>${u ? html`<a class="btn" href="#/appointments">My appointments</a>` : html`<a class="btn" href="#/register">Register as a patient</a>`}</div></div>
+    <img src="/img/hero.jpg?w=900" alt="Doctor consulting a patient"></section>
+  <section class="panel"><div class="panel__head"><h3>Departments</h3></div>
+    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Description</th><th>Doctors</th><th>ID</th></tr></thead><tbody>
+    ${deps.map((d) => html`<tr><td><a class="row" style="gap:10px;color:inherit" href="#/doctors?department=${d.id}"><img class="dthumb" src="${d.image || '/img/hero.jpg'}" alt="">${d.name}</a></td><td class="muted">${d.description}</td><td>${d.doctors}</td><td>${d.id}</td></tr>`)}</tbody></table></div></section>
+  <section class="panel"><div class="panel__head"><h3>Doctor roster</h3><a class="btn sm light" href="#/doctors">View all</a></div>
+    <div class="tabs3"><a class="${!dep ? 'on' : ''}" href="#/">All</a>${deps.map((d) => html`<a class="${dep === String(d.id) ? 'on' : ''}" href="#/?dep=${d.id}">${d.name}</a>`)}</div>
+    <div class="table-wrap"><table><thead><tr><th>Status</th><th>Doctor</th><th>Specialty</th><th>Department</th><th>Experience</th><th>Fee</th><th>Days</th><th></th></tr></thead><tbody>
+    ${shown.map((d) => html`<tr><td><span class="dot-ok">Available</span></td><td><div class="row" style="gap:10px">${d.avatar ? html`<img class="dthumb round" src="${d.avatar}" alt="">` : UI.avatar(d, 32)}${d.name}</div></td><td>${d.specialty}</td><td>${d.department || '—'}</td><td>${d.experience} yrs</td><td>${money(d.fee)}</td><td class="small">${d.days.replaceAll(',', ' ')}</td><td class="right"><a class="btn sm primary" href="#/book/${d.id}">Book</a></td></tr>`)}</tbody></table></div>
+    <div class="panel__foot muted small">Showing ${shown.length} of ${docs.length} doctors</div></section>`;
 }
 async function doctors(_, q) {
   const [deps, docs] = await Promise.all([api('/departments'), api('/doctors?' + new URLSearchParams(q))]);

@@ -1,5 +1,7 @@
 # CarePoint — Hospital management system
 
+![Screenshot](docs/screenshot.webp)
+
 Patients book doctors by time slot; doctors run consultations and write prescriptions; billing is paid at the cashier or online.
 
 **Live demo:** https://keli-carepoint.onrender.com *(free hosting: the first visit after a quiet spell can take up to a minute to wake up, and demo data resets then)*
