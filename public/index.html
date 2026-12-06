@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarePoint</title>
+<meta name="description" content="CarePoint — hospital management system">
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#/"><span class="logo">✚</span>CarePoint</a>
+  <nav class="nav" id="nav">
+    <a href="#/doctors">Doctors</a><a href="#/appointments" data-auth>Appointments</a><a href="#/bills" data-role="patient,admin">Bills</a>
+    <a href="#/admin" data-role="admin">Admin</a><a href="#/patients" data-role="admin,doctor">Patients</a>
+  </nav>
+  <div class="userbox"><span id="userbox"></span><button class="btn ghost menu-btn" aria-label="Menu" onclick="nav.classList.toggle('open')">☰</button></div>
+</div></header>
+<main id="view" class="wrap"></main>
+<footer class="foot"><div class="wrap row between"><span>© CarePoint — hospital management demo. Not for real medical use.</span><span>Photos: Unsplash</span></div></footer>
+<script src="/client.js"></script><script src="/app.js"></script>
+</body>
+</html>

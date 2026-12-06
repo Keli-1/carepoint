@@ -1,0 +1,18 @@
+:root { --bg: #f3f8fb; --surface-2: #e8f1f6; --line: #d8e6ee; --text: #0b2533; --muted: #5b7482;
+  --primary: #0369a1; --accent: #10b981; --radius: 14px; }
+.brand .logo { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); }
+.hero .copy { padding: 48px; display: grid; gap: 14px; align-content: center; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0; }
+.hero img { height: 100%; width: 100%; object-fit: cover; min-height: 320px; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero .copy { padding: 26px; } }
+.doc { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; }
+.doc img, .doc .avatar { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.slots button { padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 600; }
+.slots button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.rx { display: grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap: 8px; }
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: .92rem; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; }
+.bars { display: grid; gap: 10px; }
+.bars div { display: grid; grid-template-columns: 140px 1fr 30px; gap: 10px; align-items: center; font-size: .88rem; }
